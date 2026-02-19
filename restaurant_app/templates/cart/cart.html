@@ -1,0 +1,240 @@
+{% extends 'base.html' %}
+
+{% block title %}Кошик - Смачно{% endblock %}
+
+{% block extra_head %}
+    <style>
+        body {
+            background: linear-gradient(rgba(0,0,0,0.75), rgba(0,0,0,0.75)),
+                        url('https://gdb.rferl.org/3c4d2ecd-df43-41d2-a17a-71914ead0e50_w1920_h1080.jpg') center/cover no-repeat fixed;
+            background-attachment: fixed;
+        }
+
+        .cart-wrapper {
+            max-width: 700px;
+            margin: 100px auto 60px;
+            padding: 30px;
+            background: rgba(20,20,20,0.95);
+            border-radius: 20px;
+            border: 2px solid #d4af37;
+            box-shadow: 0 15px 50px rgba(0,0,0,0.9);
+            backdrop-filter: blur(6px);
+        }
+
+        h1 {
+            color: #d4af37;
+            text-align: center;
+            font-size: 2.4rem;
+            margin-bottom: 30px;
+        }
+
+        .cart-item {
+            display: flex;
+            align-items: center;
+            background: #222;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            padding: 15px;
+            border: 1px solid rgba(212,175,55,0.25);
+        }
+
+        .cart-item img {
+            width: 90px;
+            height: 90px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-right: 20px;
+            border: 2px solid #d4af37;
+        }
+
+        .item-details {
+            flex-grow: 1;
+        }
+
+        .item-name {
+            color: white;
+            font-size: 1.3rem;
+            margin-bottom: 6px;
+        }
+
+        .item-price-qty {
+            color: #ffcc00;
+            font-size: 1.15rem;
+            margin-bottom: 8px;
+        }
+
+        .item-total {
+            color: #ff6b6b;
+            font-size: 1.35rem;
+            font-weight: bold;
+            text-align: right;
+            min-width: 120px;
+        }
+
+        .qty-controls {
+            display: flex;
+            align-items: center;
+            margin: 8px 0;
+        }
+
+        .qty-btn {
+            background: #d4af37;
+            color: #111;
+            border: none;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            font-size: 1.1rem;
+            cursor: pointer;
+            margin: 0 8px;
+        }
+
+        .qty-btn:hover {
+            background: #e6c567;
+        }
+
+        .qty-input {
+            width: 50px;
+            text-align: center;
+            background: #111;
+            border: 1px solid #d4af37;
+            color: white;
+            padding: 6px;
+            border-radius: 6px;
+        }
+
+        .remove-btn {
+            background: #ff4444;
+            color: white;
+            border: none;
+            padding: 8px 14px;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-left: 20px;
+            font-size: 0.95rem;
+        }
+
+        .remove-btn:hover {
+            background: #e03333;
+        }
+
+        .summary-box {
+            background: #1a1a1a;
+            padding: 20px;
+            border-radius: 12px;
+            margin-top: 30px;
+            border: 1px solid #d4af37;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 1.2rem;
+            margin-bottom: 12px;
+            color: #ddd;
+        }
+
+        .summary-total {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #d4af37;
+            border-top: 1px solid #d4af37;
+            padding-top: 15px;
+            margin-top: 10px;
+        }
+
+        .btn-order {
+            width: 100%;
+            padding: 16px;
+            margin-top: 20px;
+            background: #d4af37;
+            color: #111;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.3rem;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .btn-order:hover {
+            background: #e6c567;
+        }
+
+        .empty-cart {
+            text-align: center;
+            color: #aaa;
+            font-size: 1.4rem;
+            padding: 80px 0;
+        }
+
+        .link-menu {
+            color: #d4af37;
+            text-decoration: none;
+            font-size: 1.2rem;
+            display: inline-block;
+            margin-top: 20px;
+        }
+
+        .link-menu:hover {
+            color: #e6c567;
+        }
+    </style>
+{% endblock %}
+
+{% block content %}
+
+    <div class="cart-wrapper">
+        <h1>Ваш кошик</h1>
+
+        {% if cart_items %}
+            {% for item in cart_items %}
+                <div class="cart-item">
+                    {% if item.dish.image %}
+                        <img src="{{ item.dish.image.url }}" alt="{{ item.dish.name }}">
+                    {% else %}
+                        <img src="https://via.placeholder.com/90?text={{ item.dish.name }}" alt="{{ item.dish.name }}">
+                    {% endif %}
+
+                    <div class="item-details">
+                        <div class="item-name">{{ item.dish.name }}</div>
+                        <div class="item-price-qty">{{ item.dish.price }} грн × {{ item.quantity }}</div>
+
+                        <div class="qty-controls">
+                            <button class="qty-btn" onclick="updateQty({{ item.dish.id }}, -1)">-</button>
+                            <input class="qty-input" type="number" value="{{ item.quantity }}" min="1" readonly>
+                            <button class="qty-btn" onclick="updateQty({{ item.dish.id }}, 1)">+</button>
+                        </div>
+                    </div>
+
+                    <div class="item-total">
+                        {{ item.total_price }} грн
+                    </div>
+
+                    <button class="remove-btn" onclick="removeItem({{ item.dish.id }})">Видалити</button>
+                </div>
+            {% endfor %}
+
+            <div class="summary-box">
+                <div class="summary-row">
+                    <span>Підсумок:</span>
+                    <span>{{ total }} грн</span>
+                </div>
+                <div class="summary-row summary-total">
+                    <span>До оплати:</span>
+                    <span>{{ total }} грн</span>
+                </div>
+
+                <button class="btn-order">Оформити замовлення</button>
+            </div>
+
+            <a href="{% url 'menu_list' %}" class="link-menu">Продовжити покупки →</a>
+
+        {% else %}
+            <div class="empty-cart">
+                <p>Ваш кошик порожній 😔</p>
+                <a href="{% url 'menu_list' %}" class="link-menu">Перейти до меню</a>
+            </div>
+        {% endif %}
+    </div>
+
+{% endblock %}і

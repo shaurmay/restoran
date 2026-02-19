@@ -1,0 +1,147 @@
+{% extends 'base.html' %}
+
+{% block title %}Вхід - Ресторан "Смачно"{% endblock %}
+
+{% block extra_head %}
+    <style>
+        body {
+            background: linear-gradient(rgba(0,0,0,0.75), rgba(0,0,0,0.75)),
+                        url('https://gdb.rferl.org/3c4d2ecd-df43-41d2-a17a-71914ead0e50_w1920_h1080.jpg') center/cover no-repeat fixed;
+            background-attachment: fixed;
+        }
+
+        .auth-container {
+            max-width: 450px;
+            margin: 8rem auto 4rem;
+            padding: 3rem 2.5rem;
+            background: rgba(26,26,26,0.92);
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.8), 0 0 0 2px #d4af37 inset;
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(212,175,55,0.3);
+        }
+
+        .auth-title {
+            color: #d4af37;
+            font-size: 2.8rem;
+            font-weight: 900;
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            color: #d4af37;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.8rem 1.2rem;
+            background: rgba(17,17,17,0.8);
+            border: 1px solid #d4af37;
+            color: #e0e0e0;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: #e6c567;
+            box-shadow: 0 0 0 3px rgba(230,197,103,0.2);
+        }
+
+        .form-control.is-invalid {
+            border-color: #ff6b6b;
+            box-shadow: 0 0 0 3px rgba(255,107,107,0.2);
+        }
+
+        .invalid-feedback {
+            color: #ff6b6b;
+            font-size: 0.9rem;
+            margin-top: 0.3rem;
+        }
+
+        .btn-login {
+            width: 100%;
+            padding: 0.9rem;
+            background: #d4af37;
+            color: #111;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-login:hover {
+            background: #e6c567;
+            transform: translateY(-2px);
+        }
+
+        .text-center a {
+            color: #d4af37;
+            text-decoration: none;
+        }
+
+        .text-center a:hover {
+            color: #e6c567;
+            text-decoration: underline;
+        }
+    </style>
+{% endblock %}
+
+{% block content %}
+
+    <div class="auth-container">
+        <h1 class="auth-title">Вхід</h1>
+
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert alert-{{ message.tags }} mb-4" role="alert">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        <form method="post" action="{% url 'login' %}">
+            {% csrf_token %}
+
+            <div class="form-group">
+                <label for="{{ form.username.id_for_label }}" class="form-label">Логін або email</label>
+                {{ form.username }}
+                {% if form.username.errors %}
+                    <div class="invalid-feedback d-block">
+                        {{ form.username.errors }}
+                    </div>
+                {% endif %}
+            </div>
+
+            <div class="form-group">
+                <label for="{{ form.password.id_for_label }}" class="form-label">Пароль</label>
+                {{ form.password }}
+                {% if form.password.errors %}
+                    <div class="invalid-feedback d-block">
+                        {{ form.password.errors }}
+                    </div>
+                {% endif %}
+            </div>
+
+            {{ form.non_field_errors }}
+
+            <button type="submit" class="btn-login">Увійти</button>
+        </form>
+
+        <div class="text-center mt-4">
+            <p>Немає акаунту? <a href="{% url 'register' %}">Зареєструватися</a></p>
+        </div>
+    </div>
+
+{% endblock %}

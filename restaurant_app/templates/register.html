@@ -1,0 +1,154 @@
+{% extends 'base.html' %}
+
+{% block title %}Реєстрація - Смачно{% endblock %}
+
+{% block extra_head %}
+    <style>
+        /* Ті ж стилі, що й у login — копіюй або залиш один блок */
+        body {
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)),
+                        url('https://gdb.rferl.org/3c4d2ecd-df43-41d2-a17a-71914ead0e50_w1920_h1080.jpg') center/cover no-repeat fixed;
+        }
+
+        .register-box {
+            max-width: 420px;
+            margin: 100px auto;
+            padding: 40px 30px;
+            background: rgba(20,20,20,0.95);
+            border-radius: 16px;
+            border: 1px solid #d4af37;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.8);
+        }
+
+        h2 {
+            color: #d4af37;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 2.2rem;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            color: #d4af37;
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="password"] {
+            width: 100%;
+            padding: 12px;
+            background: #111;
+            border: 1px solid #d4af37;
+            color: white;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #e6c567;
+            box-shadow: 0 0 0 3px rgba(230,197,103,0.2);
+        }
+
+        .error {
+            color: #ff6b6b;
+            font-size: 0.9rem;
+            margin-top: 5px;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 14px;
+            background: #d4af37;
+            color: #111;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: #e6c567;
+            transform: translateY(-2px);
+        }
+
+        .link {
+            color: #d4af37;
+            text-align: center;
+            display: block;
+            margin-top: 20px;
+        }
+
+        .link:hover {
+            color: #e6c567;
+        }
+    </style>
+{% endblock %}
+
+{% block content %}
+
+    <div class="register-box">
+        <h2>Реєстрація</h2>
+
+        {% if messages %}
+            {% for message in messages %}
+                <div style="background:#333; color:white; padding:12px; border-radius:8px; margin-bottom:20px;">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        <form method="post">
+            {% csrf_token %}
+
+            <div class="form-group">
+                <label for="id_username">Логін</label>
+                {{ form.username }}
+                {% if form.username.errors %}
+                    <div class="error">{{ form.username.errors|join:", " }}</div>
+                {% endif %}
+            </div>
+
+            <div class="form-group">
+                <label for="id_email">Email</label>
+                {{ form.email }}
+                {% if form.email.errors %}
+                    <div class="error">{{ form.email.errors|join:", " }}</div>
+                {% endif %}
+            </div>
+
+            <div class="form-group">
+                <label for="id_password1">Пароль</label>
+                {{ form.password1 }}
+                {% if form.password1.errors %}
+                    <div class="error">{{ form.password1.errors|join:", " }}</div>
+                {% endif %}
+            </div>
+
+            <div class="form-group">
+                <label for="id_password2">Повторіть пароль</label>
+                {{ form.password2 }}
+                {% if form.password2.errors %}
+                    <div class="error">{{ form.password2.errors|join:", " }}</div>
+                {% endif %}
+            </div>
+
+            {% if form.non_field_errors %}
+                <div class="error">{{ form.non_field_errors|join:", " }}</div>
+            {% endif %}
+
+            <button type="submit" class="btn">Зареєструватися</button>
+        </form>
+
+        <a href="{% url 'login' %}" class="link">Вже є акаунт? Увійти</a>
+    </div>
+
+{% endblock %}

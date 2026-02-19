@@ -1,0 +1,201 @@
+{% extends 'base.html' %}
+
+{% block title %}Меню - Смачно{% endblock %}
+
+{% block extra_head %}
+    <style>
+        body {
+            background: linear-gradient(rgba(0,0,0,0.75), rgba(0,0,0,0.75)),
+                        url('https://gdb.rferl.org/3c4d2ecd-df43-41d2-a17a-71914ead0e50_w1920_h1080.jpg') center/cover no-repeat fixed;
+            background-attachment: fixed;
+        }
+
+        .menu-wrapper {
+            max-width: 1100px;
+            margin: 80px auto 60px;
+            padding: 30px;
+            background: rgba(20,20,20,0.92);
+            border-radius: 20px;
+            border: 2px solid #d4af37;
+            box-shadow: 0 15px 50px rgba(0,0,0,0.9);
+        }
+
+        h1 {
+            color: #d4af37;
+            text-align: center;
+            font-size: 2.8rem;
+            margin-bottom: 40px;
+            text-shadow: 0 2px 8px rgba(212,175,55,0.4);
+        }
+
+        .category-title {
+            color: #e6c567;
+            font-size: 2.2rem;
+            font-weight: bold;
+            text-align: center;
+            margin: 60px 0 30px;
+            position: relative;
+        }
+
+        .category-title::after {
+            content: '';
+            width: 120px;
+            height: 3px;
+            background: #d4af37;
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .dish-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 25px;
+        }
+
+        .dish-card {
+            background: #1a1a1a;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid rgba(212,175,55,0.2);
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.5);
+        }
+
+        .dish-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(212,175,55,0.2);
+            border-color: #d4af37;
+        }
+
+        .dish-card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            border-bottom: 4px solid #d4af37;
+            transition: transform 0.4s;
+        }
+
+        .dish-card:hover img {
+            transform: scale(1.08);
+        }
+
+        .dish-info {
+            padding: 20px;
+            text-align: center;
+        }
+
+        .dish-name {
+            color: #d4af37;
+            font-size: 1.4rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .dish-desc {
+            color: #bbb;
+            font-size: 1rem;
+            margin-bottom: 15px;
+            min-height: 60px;
+        }
+
+        .dish-price {
+            color: #ff6b6b;
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .dish-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .btn-detail, .btn-cart {
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+            text-decoration: none;
+        }
+
+        .btn-detail {
+            background: transparent;
+            border: 2px solid #d4af37;
+            color: #d4af37;
+        }
+
+        .btn-detail:hover {
+            background: #d4af37;
+            color: #111;
+        }
+
+        .btn-cart {
+            background: #d4af37;
+            border: none;
+            color: #111;
+        }
+
+        .btn-cart:hover {
+            background: #e6c567;
+            transform: translateY(-2px);
+        }
+
+        .no-dishes {
+            text-align: center;
+            color: #888;
+            font-size: 1.4rem;
+            padding: 60px 0;
+        }
+    </style>
+{% endblock %}
+
+{% block content %}
+
+    <div class="menu-wrapper">
+        <h1>Наше меню</h1>
+
+        {% if categories %}
+            {% for category in categories %}
+                <h2 class="category-title">{{ category.name }}</h2>
+
+                <div class="dish-grid">
+                    {% for dish in category.dishes.all %}
+                        <div class="dish-card">
+                            {% if dish.image %}
+                                <img src="{{ dish.image.url }}" alt="{{ dish.name }}">
+                            {% else %}
+                                <img src="https://via.placeholder.com/320x220?text={{ dish.name }}" alt="{{ dish.name }}">
+                            {% endif %}
+
+                            <div class="dish-info">
+                                <div class="dish-name">{{ dish.name }}</div>
+                                <div class="dish-desc">{{ dish.description|truncatewords:20 }}</div>
+                                <div class="dish-price">{{ dish.price }} грн</div>
+
+                                <div class="dish-buttons">
+                                    <a href="{% url 'dish_detail' dish.id %}" class="btn-detail">Детальніше</a>
+                                    <a href="{% url 'add_to_cart' dish.id %}" class="btn-cart">До кошика</a>
+                                </div>
+                            </div>
+                        </div>
+                    {% empty %}
+                        <p class="no-dishes">У цій категорії поки немає страв</p>
+                    {% endfor %}
+                </div>
+            {% endfor %}
+        {% else %}
+            <p class="no-dishes">Меню тимчасово недоступне. Скоро наповнимо смачними стравами!</p>
+        {% endif %}
+
+        <div style="text-align: center; margin-top: 50px;">
+            <a href="{% url 'home' %}" style="color: #d4af37; font-size: 1.2rem; text-decoration: none;">
+                ← На головну
+            </a>
+        </div>
+    </div>
+
+{% endblock %}

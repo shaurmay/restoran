@@ -1,0 +1,91 @@
+{% extends 'base.html' %}
+
+{% block title %}Головна - Ресторан "Смачно"{% endblock %}
+
+{% block extra_head %}
+    <!-- Google Fonts (Roboto) - можна прибрати, якщо не хочеш -->
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700;900&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            background-color: #0f0f0f;
+            color: #e0e0e0;
+            font-family: 'Roboto', sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.75), rgba(0,0,0,0.75)),
+                        url('https://gdb.rferl.org/3c4d2ecd-df43-41d2-a17a-71914ead0e50_w1920_h1080.jpg') center/cover no-repeat fixed;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+        }
+
+        .hero-content {
+            max-width: 1000px;
+            padding: 2rem;
+        }
+
+        .hero h1 {
+            font-size: 5.5rem;
+            font-weight: 900;
+            color: #d4af37; /* золотистий */
+            text-shadow: 0 5px 20px rgba(0,0,0,0.9);
+            margin-bottom: 1.5rem;
+            line-height: 1.1;
+        }
+
+        .hero .lead {
+            font-size: 2.2rem;
+            margin-bottom: 2rem;
+            color: #ddd;
+        }
+
+        .hero .subtext {
+            font-size: 1.5rem;
+            margin-bottom: 4rem;
+            color: #bbb;
+        }
+
+        .btn-gold {
+            background-color: #d4af37;
+            color: #111;
+            border: none;
+            padding: 1.2rem 4rem;
+            font-size: 1.6rem;
+            font-weight: bold;
+            border-radius: 50px;
+            transition: all 0.3s;
+        }
+
+        .btn-gold:hover {
+            background-color: #e6c567;
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(212,175,55,0.4);
+        }
+
+        main.container {
+            padding: 0;
+        }
+    </style>
+{% endblock %}
+
+{% block content %}
+
+    <!-- Тільки hero, нічого більше -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Ласкаво просимо до "Смачно"!</h1>
+            <p class="lead">Найсмачніша українська кухня з доставкою</p>
+            <p class="subtext">Свіжі домашні страви — від борщу до медовика — за 40–60 хвилин по Івано-Франківську</p>
+
+            <a href="{% url 'menu_list' %}" class="btn btn-gold">Відкрити меню та замовити</a>
+        </div>
+    </section>
+
+{% endblock %}
